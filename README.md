@@ -8,9 +8,27 @@ Clawd is a fan project. It isn't affiliated with Anthropic or OpenAI.
   <img src="docs/faces.png" width="760" alt="Clawd's 20 faces: wave, happy hop, giggle, love-struck, surprised, confused, yawn, dizzy, cool shades, celebrate, worried, deflated, grumpy, wink, dance, shy, sneeze, flex, snack time and twirl">
 </p>
 
+## Install
+
+Needs macOS 26 or later, on Apple silicon or Intel.
+
+**With Homebrew:**
+
+```bash
+brew install --cask jojoboss1/tap/clawd
+```
+
+Update with `brew upgrade --cask clawd`.
+
+**Or download it:** get `Clawd-<version>.zip` from the [latest release](https://github.com/Jojoboss1/clawd/releases/latest), unzip it and drag **Clawd** into Applications.
+
+**The first time you open it:** Clawd isn't notarized by Apple yet, so macOS says it can't check it. Click **Done**, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to the message about Clawd. You do this once per version.
+
+Turn on **Launch at login** in Clawd's Settings to keep him around. If you connected your Claude plan, click **Disconnect** in Settings → Sources before you delete the app, so Claude Code's status line goes back to how it was.
+
 ## Build and run
 
-Needs macOS 26 and Xcode 26 or later, plus [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+To build it yourself you need macOS 26 and Xcode 26 or later, plus [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
 ```bash
 ./build.sh run
@@ -24,6 +42,14 @@ Needs macOS 26 and Xcode 26 or later, plus [xcodegen](https://github.com/yonasko
 | `CONFIG=Debug ./build.sh` | Debug build, with the Debug menu always visible |
 
 Copy `build/Clawd.app` to `/Applications` to keep it. Turn on **Launch at login** in Settings.
+
+### Making a release
+
+```bash
+./release.sh 1.2.0 notes.md
+```
+
+It builds Clawd for Apple silicon and Intel, unpacks the zip fresh and checks it (signature, both architectures, version, that it starts), publishes it on GitHub Releases and updates the Homebrew cask in [Jojoboss1/homebrew-tap](https://github.com/Jojoboss1/homebrew-tap) from `Packaging/clawd.rb`. `notes.md` says what changed and is optional. `DRY_RUN=1 ./release.sh 1.2.0` builds and checks without publishing. Commit and push first: it publishes what's on `main`.
 
 ## Using Clawd
 
@@ -93,6 +119,8 @@ App/                  The macOS app (AppKit shell + SwiftUI views)
   Debug/              Debug menu, contact sheet and snapshot renderers
 Packages/ClawdCore    Animation maths, the 20 emotions, behaviour engine, phrases, activity parsers (+ tests)
 Packages/ClawdUsage   Usage providers, pricing, Keychain, threshold watcher (+ tests)
+Packaging/clawd.rb    Template for the Homebrew cask that release.sh publishes
+docs/                 README pictures
 ```
 
 ### How he's drawn
