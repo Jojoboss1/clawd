@@ -11,11 +11,13 @@ cmd=${1:-build}
 CONFIG=${CONFIG:-Release}
 
 if [[ $cmd == test ]]; then
+  failed=0
   for pkg in Packages/*(/); do
     echo "▸ Testing ${pkg:t}"
-    swift test --package-path "$pkg" 2>&1 | grep -E '✔ Suite|✘|error:|passed after|failed after|Test run' || true
+    out=$(swift test --package-path "$pkg" 2>&1) || failed=1
+    print -r -- "$out" | grep -E '✔ Suite|✘|error:|passed after|failed after|Test run' || true
   done
-  exit 0
+  exit $failed
 fi
 
 command -v xcodegen >/dev/null || { echo "xcodegen is required: brew install xcodegen"; exit 1; }
@@ -28,6 +30,7 @@ if security find-identity -v -p codesigning 2>/dev/null | grep -q '"Clawd Local 
 fi
 
 echo "▸ Building Clawd ($CONFIG, signing: $SIGN_ID)"
+mkdir -p build
 set +e
 xcodebuild -project Clawd.xcodeproj -scheme Clawd -configuration "$CONFIG" \
   -derivedDataPath build/DerivedData -destination 'platform=macOS' \
