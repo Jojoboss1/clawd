@@ -10,6 +10,7 @@ enum Snapshots {
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         ContactSheet.write(to: dir.appendingPathComponent("emotions.png"))
         ContactSheet.write(to: dir.appendingPathComponent("emotions-print.png"), palette: .print)
+        ContactSheet.writeGallery(to: dir.appendingPathComponent("faces.png"))
 
         let defaults = UserDefaults(suiteName: "clawd.snapshots")!
         let settings = AppSettings(defaults: defaults)

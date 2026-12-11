@@ -19,6 +19,58 @@ enum ContactSheet {
         try? png.write(to: url)
     }
 
+    /// One frame of each face at its best moment, five to a row with names: the README picture.
+    static func writeGallery(to url: URL) {
+        let renderer = ImageRenderer(content: Gallery())
+        renderer.scale = 2
+        renderer.isOpaque = false   // see-through corners, for light and dark pages alike
+        guard let cg = renderer.cgImage,
+              let png = NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:]) else {
+            FileHandle.standardError.write(Data("Could not render the gallery\n".utf8))
+            return
+        }
+        try? png.write(to: url)
+    }
+
+    /// Where in each clip (0…1) the face reads best: arms up, hearts out, mid-ACHOO.
+    static func bestMoment(_ e: Emotion) -> Double {
+        switch e {
+        case .happyBounce, .surprised: 0.25
+        case .loveStruck, .twirl: 0.75
+        case .yawn, .celebrate, .deflated, .dance, .sneeze: 0.58
+        default: 0.42
+        }
+    }
+
+    private struct Gallery: View {
+        private let columns = 5
+        var body: some View {
+            let rows = stride(from: 0, to: Emotion.allCases.count, by: columns).map {
+                Array(Emotion.allCases[$0..<min($0 + columns, Emotion.allCases.count)])
+            }
+            VStack(spacing: 6) {
+                ForEach(rows.indices, id: \.self) { r in
+                    HStack(spacing: 6) {
+                        ForEach(rows[r], id: \.self) { e in
+                            VStack(spacing: 0) {
+                                ClawdStillView(frame: ContactSheet.frame(e, at: e.duration * ContactSheet.bestMoment(e)))
+                                    .frame(width: 132, height: 132)
+                                Text("\(e.emoji) \(e.displayName)")
+                                    .font(.system(size: 12.5, weight: .semibold, design: .rounded))
+                                    .foregroundStyle(Color(hex: 0x4A3F38))
+                            }
+                            .frame(width: 140, height: 160)
+                        }
+                    }
+                }
+            }
+            .padding(.vertical, 16)
+            .padding(.horizontal, 18)
+            .background(Color(hex: 0xF4EEE8), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .padding(2)
+        }
+    }
+
     static func frame(_ e: Emotion, at t: Double) -> RenderFrame {
         let clip = EmotionCatalog.clip(for: e)
         let eyes = clip.eyes(at: t)

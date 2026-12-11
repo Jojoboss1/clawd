@@ -4,6 +4,10 @@ A friendly desktop buddy for your Mac. Clawd, the orange Claude Code mascot (rou
 
 Clawd is a fan project. It isn't affiliated with Anthropic or OpenAI.
 
+<p align="center">
+  <img src="docs/faces.png" width="760" alt="Clawd's 20 faces: wave, happy hop, giggle, love-struck, surprised, confused, yawn, dizzy, cool shades, celebrate, worried, deflated, grumpy, wink, dance, shy, sneeze, flex, snack time and twirl">
+</p>
+
 ## Build and run
 
 Needs macOS 26 and Xcode 26 or later, plus [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
@@ -33,7 +37,9 @@ He shows a thought cloud only when he isn't pulling a face, and the other way ro
 
 ## Usage sources
 
-Turn each one on or off in **Settings → Sources**.
+<img src="docs/usage.png" width="300" align="right" alt="The usage panel with sample numbers: Claude and ChatGPT plan limits as rings, Claude Code cost estimate, Anthropic API spend against a budget, and Codex tokens">
+
+Turn each one on or off in **Settings → Sources**. The picture shows the panel with sample numbers.
 
 | Card | Where the numbers come from | Setup |
 |---|---|---|
@@ -101,6 +107,8 @@ build/Clawd.app/Contents/MacOS/Clawd --snapshots ~/Desktop/clawd-snapshots
 build/Clawd.app/Contents/MacOS/Clawd --layer-check ~/Desktop/clawd-layers.png
 build/Clawd.app/Contents/MacOS/Clawd --bench
 ```
+
+`--snapshots` also writes the two README pictures: `faces.png` (copy it to `docs/faces.png`) and `usage-sample.png` (to `docs/usage.png`, sample numbers only). Don't publish its `usage-local.png`: that one shows your own usage.
 
 `--layer-check` draws the same frames with the renderer (top row) and the live layer tree (bottom row), so you can check that a change looks the same in both. The bottom row is composited by Core Animation on the GPU, as on screen: `CALayer.render(in:)` is a CPU approximation that shows seams the screen doesn't have. `--bench` times one frame of each.
 
