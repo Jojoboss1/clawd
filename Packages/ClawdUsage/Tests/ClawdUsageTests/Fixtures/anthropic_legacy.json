@@ -1,0 +1,12 @@
+{
+  "data": [
+    { "starting_at": "2026-12-10T00:00:00Z", "ending_at": "2026-12-11T00:00:00Z",
+      "results": [
+        { "currency": "USD", "amount": "123.45", "model": "claude-sonnet-5-5", "cost_type": "tokens", "token_type": "uncached_input_tokens" },
+        { "currency": "USD", "amount": "76.55", "description": "Web search", "cost_type": "web_search" }
+      ] },
+    { "starting_at": "2026-12-11T00:00:00Z", "ending_at": "2026-12-12T00:00:00Z", "results": [] }
+  ],
+  "has_more": false,
+  "next_page": null
+}

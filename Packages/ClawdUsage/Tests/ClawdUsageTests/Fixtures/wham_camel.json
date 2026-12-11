@@ -1,0 +1,8 @@
+{
+  "planType": "pro",
+  "rateLimit": {
+    "primaryWindow": { "usedPercent": 3, "limitWindowSeconds": 18000, "resetAfterSeconds": 600 },
+    "secondaryWindow": { "usedPercent": "9.5", "limitWindowSeconds": 2592000, "resetAt": 1797552000 }
+  },
+  "credits": { "hasCredits": false, "unlimited": true, "balance": 0 }
+}

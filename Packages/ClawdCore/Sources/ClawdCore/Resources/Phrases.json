@@ -1,0 +1,90 @@
+{
+  "claude.thinking": [
+    "Pondering…", "Noodling on it…", "Connecting the dots…", "Thinking really hard…", "Brewing a plan…",
+    "Hmm, interesting…", "Untangling the logic…", "Consulting my neurons…", "Mulling it over…",
+    "Big brain moment…", "Percolating…", "Doing the math…", "Following a hunch…", "Sketching a plan…",
+    "Clauding away…", "Almost got it…"
+  ],
+  "claude.reading": [
+    "Reading the code…", "Skimming files…", "Grepping for clues…", "Getting the lay of the land…",
+    "So many files!", "Following the imports…", "Who wrote this? Oh, me.", "Looking for the bug…",
+    "Scanning the repo…", "Taking notes…", "Peeking at the tests…", "Reading between the lines…"
+  ],
+  "claude.editing": [
+    "Tweaking some code…", "Writing fresh code ✍️", "Fixing a typo… or ten", "Refactoring gently…",
+    "Adding a semicolon. Kidding.", "Polishing things up…", "Making it cleaner…", "Applying the patch…",
+    "Shuffling lines around…", "Leaving it better than I found it", "Crafting with care…"
+  ],
+  "claude.running": [
+    "Running the tests…", "Compiling… 🤞", "Firing up the terminal…", "Executing commands…",
+    "Waiting on the build…", "Fingers crossed…", "Let's see if it runs!", "Watching logs scroll by…",
+    "Beep boop, shell time", "Installing things…", "Green tests, please…"
+  ],
+  "claude.searching": [
+    "Searching the web…", "Checking the docs…", "Looking it up…", "Reading the manual (really!)",
+    "Asking the internet…", "Fact-checking…", "Browsing for answers…"
+  ],
+  "claude.subagents": [
+    "Sending in my helpers…", "Delegating like a boss", "Clawds, assemble!", "Coordinating the team…",
+    "Waiting for my sidekicks…", "Spinning up a helper…", "Teamwork makes the dream work"
+  ],
+  "claude.request": [
+    "Ooh, a new message!", "Got it, on it!", "New mission!", "Reading your message…", "Ooh, what's this?",
+    "Coming right up!", "Let me think…", "Thinking cap on 🎩", "Challenge accepted!", "On the case!"
+  ],
+  "codex.request": [
+    "Codex got your message!", "Sending it to Codex…", "Codex, new task!", "Codex is on the case!",
+    "Codex says: on it!"
+  ],
+  "codex.general": [
+    "Codex is cooking…", "Codex is on it…", "Teamwork with Codex 🤝", "My buddy Codex is busy…"
+  ],
+  "codex.thinking": [
+    "Codex is thinking hard…", "Codex is plotting…", "Codex has a plan…", "Codex is pondering…"
+  ],
+  "codex.running": [
+    "Codex is running commands…", "Codex in the terminal…", "Codex is testing things…"
+  ],
+  "codex.editing": [
+    "Codex is patching files…", "Codex is writing code…", "Codex is tidying up…"
+  ],
+  "codex.reading": [
+    "Codex is reading code…", "Codex is exploring…"
+  ],
+  "codex.searching": [
+    "Codex is searching…", "Codex hit the docs…"
+  ],
+  "musing.general": [
+    "Do pixels dream of vectors?", "Is a hot dog a sandwich?", "Counting my legs… still four.",
+    "What if semicolons had feelings?", "66 mm of pure joy, that's me.", "Should I learn to juggle?",
+    "Tabs or spaces? …Don't answer.", "Is the cloud just someone else's sky?", "I could go for a cookie.",
+    "What's a byte's favourite snack?", "Beep. Boop. Just checking in.", "You're doing great, by the way.",
+    "Remember to stretch!", "Drink some water? 💧", "Rubber duck mode: on 🦆", "Is it a bug or a feature?",
+    "If I had a tail, I'd wag it.", "Orange is the best colour. Fact.", "Debugging is detective work.",
+    "What rhymes with 'refactor'?", "Hello, world! 👋", "Ctrl+Z for life, please.",
+    "Every commit is a tiny victory.", "I believe in you!", "Things I like: you, cookies, clean code.",
+    "Wonder what Codex is up to…", "I'm thinking about thinking.", "Maybe I'll learn to whistle.",
+    "Is my arm a flipper or a wing?", "Zero bugs today? Ha.", "I'm basically a very cute cursor.",
+    "Pretty sure I'm 3D printable.", "What's your favourite emoji? Mine's 🧡", "I just blinked. Did you see?",
+    "Plot twist: the bug was a typo.", "Somebody say 'ship it'?", "Tiny legs, big dreams.",
+    "Who needs a mouth? Oh wait, I have one now.", "Let's make something cool today.",
+    "I'm not procrastinating, I'm buffering.", "Fun fact: I'm mostly rounded corners.",
+    "Is it Friday yet?", "Have you saved your work? 💾"
+  ],
+  "musing.morning": [
+    "Good morning! ☀️", "Coffee for you, tokens for me ☕", "Fresh day, fresh code!",
+    "Morning! Ready to build stuff?", "Rise and shine (gently)…"
+  ],
+  "musing.evening": [
+    "Almost done for today?", "Golden hour coding 🌇", "Evening vibes…", "Don't forget dinner!",
+    "Wrapping up soon?"
+  ],
+  "musing.lateNight": [
+    "It's late… one more commit?", "Sleep is also a feature 😴", "The bugs come out at night…",
+    "Night owl mode 🦉", "Shh, the compiler is sleeping."
+  ],
+  "usage.high": [
+    "We're burning tokens fast!", "Maybe pace ourselves a bit?", "Limit's getting close…",
+    "Running on fumes here…", "Break time soon?"
+  ]
+}

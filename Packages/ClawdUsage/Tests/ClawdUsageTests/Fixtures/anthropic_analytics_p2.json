@@ -1,0 +1,11 @@
+{
+  "data": [
+    { "starting_at": "2026-12-11T00:00:00Z", "ending_at": "2026-12-12T00:00:00Z", "group": { "model": "claude-opus-5-5" },
+      "cost": { "amount": 2500, "currency": "USD" } },
+    { "starting_at": "2026-12-11T00:00:00Z", "ending_at": "2026-12-12T00:00:00Z", "group": { "model": null },
+      "cost": { "amount": "100", "currency": "USD" } }
+  ],
+  "has_more": false,
+  "next_page": null,
+  "data_refreshed_at": "2026-12-11T11:45:00Z"
+}
